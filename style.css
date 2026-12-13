@@ -118,7 +118,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .slide img { position: absolute; max-width: none; object-fit: cover; }
 .slide img.cover { inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .slides::after { content: ""; position: absolute; inset: 0; background: rgb(0 0 0 / .4); }
-.slider-nav { position: absolute; right: 17px; bottom: calc(39 * var(--u) - 6px); display: flex; gap: 4px; }
+.slider-nav { position: absolute; right: 17px; bottom: calc(39 * var(--u) - 6px); display: flex; gap: 10px; } /* 16px between the arrows, with the button padding */
 .slider-nav button { padding: 6px 3px; }
 .slider-nav svg { display: block; width: 30.6px; height: 26.1px; overflow: hidden; fill: none; stroke: var(--cream); stroke-width: 3.2; transition: stroke-width .25s; }
 .slider-nav [data-dir="-1"] svg { transform: scaleX(-1); }
@@ -184,7 +184,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .burger { display: block; }
   .btn { position: relative; }
   .btn::after { content: ""; position: absolute; inset: -9px 0; } /* 44px touch area */
-  .slider-nav { right: 10px; bottom: 16px; }
+  .slider-nav { right: 10px; bottom: 16px; gap: 4px; }
   .slider-nav button { padding: 10px 8px; }
 }
 
