@@ -21,6 +21,28 @@ addEventListener('resize', () => {
   if (innerWidth !== lastWidth) { lastWidth = innerWidth; buildLoop(); }
 });
 
+// The strip keeps moving under a still mouse, and CSS :hover would lag behind it,
+// so check on every frame which category is really under the pointer and underline that one.
+const marquee = document.querySelector('.marquee');
+let pointer = null;
+let hovered = null;
+function trackHover() {
+  const item = pointer && document.elementFromPoint(pointer.x, pointer.y)?.closest('.marquee-set li');
+  if (item !== hovered) {
+    hovered?.classList.remove('is-hovered');
+    item?.classList.add('is-hovered');
+    hovered = item;
+  }
+  if (pointer) requestAnimationFrame(trackHover);
+}
+marquee.addEventListener('pointermove', e => {
+  if (e.pointerType !== 'mouse') return;
+  const idle = !pointer;
+  pointer = { x: e.clientX, y: e.clientY };
+  if (idle) trackHover();
+});
+marquee.addEventListener('pointerleave', () => { pointer = null; });
+
 // Section 5: the background takes the hovered image's colour and returns to green on leave.
 const phone = matchMedia('(hover: none) and (max-width: 760px)');
 const collections = document.querySelector('.collections');

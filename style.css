@@ -31,7 +31,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .o svg { display: inline-block; vertical-align: top; fill: currentColor; overflow: visible; }
 .o.para { display: block; margin-right: -.25em; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.cards a .o, .marquee-set .is-active .o, .marquee-set li:hover .o, .nav a:hover .o, .footer a:hover .o {
+.cards a .o, .marquee-set .is-hovered .o, .nav a:hover .o, .footer a:hover .o {
   display: inline-block; vertical-align: top;
   background: linear-gradient(currentColor, currentColor) 0 1.2em / 100% 1px no-repeat;
 }
@@ -89,7 +89,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .categories .body { width: min(384px, 100%); margin-top: 15px; }
 .marquee { margin-top: calc(138 * var(--u)); overflow: hidden; }
 .marquee-track { display: flex; width: max-content; padding-left: 19px; animation: loop var(--loop-time, 48s) linear infinite; }
-@media (hover: hover) { .marquee:hover .marquee-track { animation-play-state: paused; } }
 .marquee-set { display: flex; align-items: flex-start; flex: none; gap: 20px; padding-right: 20px; }
 .marquee-set li { width: calc(var(--w) * 1px); font-size: 14px; letter-spacing: .02em; text-transform: uppercase; }
 .marquee-set div { position: relative; height: calc(var(--h) * 1px); margin-bottom: 15px; overflow: hidden; }
