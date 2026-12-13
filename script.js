@@ -22,11 +22,19 @@ addEventListener('resize', () => {
 });
 
 // Section 5: the background takes the hovered image's colour and returns to green on leave.
+const phone = matchMedia('(hover: none) and (max-width: 760px)');
 const collections = document.querySelector('.collections');
 for (const card of collections.querySelectorAll('.card-img')) {
-  card.addEventListener('mouseenter', () => { collections.style.backgroundColor = card.dataset.bg; });
-  card.addEventListener('mouseleave', () => { collections.style.backgroundColor = ''; });
+  card.addEventListener('mouseenter', () => { if (!phone.matches) collections.style.backgroundColor = card.dataset.bg; });
+  card.addEventListener('mouseleave', () => { if (!phone.matches) collections.style.backgroundColor = ''; });
 }
+// Phones have no hover: there, the image crossing the middle of the screen sets the colour while scrolling.
+const inMiddle = new Set();
+const middleWatcher = new IntersectionObserver(entries => {
+  for (const e of entries) e.isIntersecting ? inMiddle.add(e.target) : inMiddle.delete(e.target);
+  if (phone.matches) collections.style.backgroundColor = [...inMiddle][0]?.dataset.bg ?? '';
+}, { rootMargin: '-50% 0px -50% 0px' });
+for (const card of collections.querySelectorAll('.card-img')) middleWatcher.observe(card);
 
 // Section 6: arrows slide between images, wrapping at both ends.
 const slides = [...document.querySelectorAll('.slide')];
@@ -48,5 +56,23 @@ function go(dir) {
 for (const b of document.querySelectorAll('.slider-nav button')) {
   b.addEventListener('click', () => go(Number(b.dataset.dir)));
 }
+
+// Swipe on touch screens
+const slider = document.querySelector('.slider');
+let startX = null;
+slider.addEventListener('pointerdown', e => { startX = e.pointerType === 'mouse' ? null : e.clientX; });
+slider.addEventListener('pointerup', e => {
+  if (startX === null) return;
+  const moved = e.clientX - startX;
+  startX = null;
+  if (Math.abs(moved) > 40) go(moved < 0 ? 1 : -1);
+});
+slider.addEventListener('pointercancel', () => { startX = null; });
+
+// Menu
+const menu = document.querySelector('.menu');
+document.querySelector('.burger').addEventListener('click', () => menu.showModal());
+menu.addEventListener('click', e => { if (e.target.closest('a, .menu-close')) menu.close(); });
+matchMedia('(min-width: 961px)').addEventListener('change', e => { if (e.matches) menu.close(); });
 
 document.querySelector('.newsletter form').addEventListener('submit', e => e.preventDefault());
