@@ -5,6 +5,7 @@
 :root {
   --cream: #edefe1;
   --red: #731412;
+  --rose: #b95150;
   --pink: #ff8f8f;
   --green: #39634d;
   --u: calc(100vw / 1920);      /* 1 design px, for layout distances */
@@ -36,7 +37,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   background: linear-gradient(currentColor, currentColor) 0 1.2em / 100% 1px no-repeat;
 }
 
-/* Text buttons turn #731412 on hover */
+/* Text buttons on hover: #731412 text on the lighter red */
 .btn {
   display: inline-block; padding: 3px 5px; background: #000; color: var(--cream);
   line-height: 1.3; letter-spacing: -.02em; text-transform: uppercase; white-space: nowrap;
@@ -44,9 +45,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .btn-white { background: #fff; color: #000; }
 .btn-light { background: var(--cream); color: #000; }
 .btn { transition: background-color .25s, color .25s; }
-.btn:focus-visible, .btn:active { background: var(--red); color: var(--cream); }
+.btn:focus-visible, .btn:active { background: var(--rose); color: var(--red); }
 @media (hover: hover) { /* on touch screens a hover would stay stuck after the tap */
-  .btn:hover { background: var(--red); color: var(--cream); }
+  .btn:hover { background: var(--rose); color: var(--red); }
 }
 
 /* 1 · Hero */
@@ -169,15 +170,15 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .menu-products > button { display: flex; align-items: center; justify-content: space-between; width: 100%; }
 .menu-products > button i { width: 12px; height: 12px; margin-right: 6px; border: solid; border-width: 0 1.5px 1.5px 0; transform: translateY(-3px) rotate(45deg); transition: transform .25s; }
 .menu-products > button[aria-expanded="true"] i { transform: translateY(3px) rotate(225deg); }
-.menu-sub { display: flex; flex-wrap: wrap; gap: 4px 28px; border-top: 1px solid #b95150; padding-top: 16px; }
+.menu-sub { display: flex; flex-wrap: wrap; gap: 4px 28px; border-top: 1px solid var(--rose); padding-top: 16px; }
 .menu-sub a { display: block; padding: 11px 0; }
 @keyframes menu-in { from { opacity: 0; } }
 
 /* Footer */
 .footer { position: relative; background: var(--red); color: var(--pink); overflow: hidden; }
 .footer-top { display: grid; grid-template-columns: 67% 33%; height: calc(511 * var(--u)); min-height: 290px; margin: 0; position: relative; letter-spacing: -.02em; text-transform: uppercase; }
-.footer-top::before { content: ""; position: absolute; left: 67%; top: 21px; bottom: 22px; border-left: 1px solid #b95150; }
-.footer-top::after { content: ""; position: absolute; left: 35px; right: 35px; bottom: 0; border-bottom: 1px solid #b95150; }
+.footer-top::before { content: ""; position: absolute; left: 67%; top: 21px; bottom: 22px; border-left: 1px solid var(--rose); }
+.footer-top::after { content: ""; position: absolute; left: 35px; right: 35px; bottom: 0; border-bottom: 1px solid var(--rose); }
 .footer-cols { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 45px calc(137 * var(--u)) 0 20px; }
 .footer li + li { margin-top: 12px; }
 .contact { line-height: 29px; margin-top: -4px; }
@@ -214,7 +215,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .nav > div:first-child > :not(:first-child), .nav > div:nth-child(2) { display: none; }
   .mega { display: none; }
   .menu { overflow-y: auto; }
-  .menu .mega { --line: #b95150; padding: 12px 0 24px; color: inherit; font-size: 16px; }
+  .menu .mega { --line: var(--rose); padding: 12px 0 24px; color: inherit; font-size: 16px; }
   .menu .mega.is-open { display: block; animation: menu-in .3s ease; }
   .menu .mega a:focus-visible, .menu .mega a:hover { color: var(--cream); }
   .menu .mega-systems { display: grid; grid-template-columns: 1fr 1fr; column-gap: 20px; font-size: 28px; }
