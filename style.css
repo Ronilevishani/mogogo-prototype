@@ -50,8 +50,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 
 /* 1 · Hero */
-.hero { position: relative; height: calc(1080 * var(--u)); min-height: 560px; overflow: hidden; color: #fff; isolation: isolate; background: #555; }
-.hero-bg { position: absolute; z-index: -2; width: 106%; height: 187.8%; left: -3.2%; top: -44.4%; transform: rotate(.35deg); object-fit: cover; }
+.hero { position: relative; height: 100vh; height: 100svh; min-height: 360px; container-type: size; overflow: hidden; color: #fff; isolation: isolate; background: #555; }
+/* The 16:9 design crop, scaled to cover any screen: the photo keeps its proportions */
+.hero-bg { position: absolute; z-index: -2; width: max(106cqw, 188.44cqh); max-width: none; height: auto; aspect-ratio: 2035 / 2028; left: 49.8%; top: 49.5%; transform: translate(-50%, -50%) rotate(.35deg); object-fit: cover; }
 .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgb(0 0 0 / .47); }
 .hero::after { content: ""; position: absolute; left: var(--col); right: 33%; top: 84px; bottom: 22px; border: solid var(--cream); border-width: 0 .5px; pointer-events: none; z-index: -1; }
 .nav { display: flex; justify-content: space-between; padding: 20px 0; margin: 0 20px; border-bottom: .5px solid var(--cream); letter-spacing: .02em; text-transform: uppercase; }
@@ -231,9 +232,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 @media (max-width: 760px) {
   .display { font-size: clamp(30px, 8.6vw, 46px); }
 
-  .hero { height: 100vh; height: 100svh; min-height: 460px; }
+  .hero { min-height: 440px; }
   .hero::after { display: none; }
-  .hero-bg { width: auto; left: 50%; max-width: none; aspect-ratio: 3840 / 3778; transform: translateX(-51%); }
   .hero-logo { width: 68vw; top: 46%; }
   .hero-text { width: calc(100vw - 40px); max-width: 440px; bottom: 28px; font-size: clamp(12px, 3.5vw, 15px); }
 
@@ -289,7 +289,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 /* Phone held sideways */
 @media (max-height: 500px) and (max-width: 1100px) {
-  .hero { height: 100vh; height: 100svh; min-height: 330px; }
+  .hero { min-height: 330px; }
   .hero-text { font-size: 14px; }
   .menu-main { columns: 2; margin: 0; padding: 8px 0; }
   .menu-main > li > a, .menu-products > button { font-size: 36px; }
