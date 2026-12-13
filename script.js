@@ -95,6 +95,52 @@ slider.addEventListener('pointercancel', () => { startX = null; });
 const menu = document.querySelector('.menu');
 document.querySelector('.burger').addEventListener('click', () => menu.showModal());
 menu.addEventListener('click', e => { if (e.target.closest('a, .menu-close')) menu.close(); });
+menu.addEventListener('close', () => setMega(false));
 matchMedia('(min-width: 961px)').addEventListener('change', e => { if (e.matches) menu.close(); });
+
+// Mega menu: hover on wide screens, an expandable list inside the menu on phones
+const mega = document.querySelector('.mega');
+const products = document.querySelector('.products');
+const menuProducts = document.querySelector('.menu-products > button');
+const canHover = matchMedia('(hover: hover)');
+const small = matchMedia('(max-width: 960px)');
+const megaHome = mega.nextSibling;
+let closeTimer;
+
+function setMega(open) {
+  clearTimeout(closeTimer);
+  mega.classList.toggle('is-open', open);
+  for (const b of [products, menuProducts]) b.setAttribute('aria-expanded', open);
+}
+function placeMega() {
+  setMega(false);
+  if (small.matches) menuProducts.after(mega);
+  else megaHome.before(mega);
+}
+placeMega();
+small.addEventListener('change', placeMega);
+
+for (const el of [products, mega]) {
+  el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && !small.matches) setMega(true); });
+  el.addEventListener('pointerleave', e => {
+    if (e.pointerType === 'mouse' && !small.matches) closeTimer = setTimeout(setMega, 200, false);
+  });
+}
+products.addEventListener('click', e => {
+  const open = mega.classList.contains('is-open');
+  setMega(canHover.matches && e.detail ? true : !open);
+  if (!e.detail && !open) mega.querySelector('a').focus(); // opened from the keyboard
+});
+menuProducts.addEventListener('click', () => setMega(!mega.classList.contains('is-open')));
+mega.addEventListener('click', e => { if (e.target.closest('a')) setMega(false); });
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape' || small.matches || !mega.classList.contains('is-open')) return;
+  if (mega.contains(document.activeElement)) products.focus();
+  setMega(false);
+});
+document.addEventListener('pointerdown', e => { if (!small.matches && !e.target.closest('.mega, .products')) setMega(false); });
+mega.addEventListener('focusout', e => {
+  if (!small.matches && e.relatedTarget && !e.relatedTarget.closest('.mega, .products')) setMega(false);
+});
 
 document.querySelector('.newsletter form').addEventListener('submit', e => e.preventDefault());
