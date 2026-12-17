@@ -205,17 +205,16 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 @keyframes menu-in { from { opacity: 0; } }
 
 /* Footer */
-/* 7 · Newsletter: a cream card over the photo (Figma 1920 x 892, card 655 x 385) */
+/* 7 · Newsletter: a cream card over the photo (Figma 1920 x 918, card 655 x 385) */
 /* Once the newsletter is fully on screen it is held for half a screen of scrolling, then the footer rises over it */
 @media (min-width: 761px) {
   /* section 6 + newsletter move as one block, so nothing empty shows above the newsletter */
-  /* --m: how far the footer overlaps; at the end the newsletter's top shows above the footer (footer is 918 high, as in Figma) */
-  .news-stage { --h: max(892 * var(--u), 520px); --s: max(1007 * var(--u), 620px); --m: max(0px, var(--h) - 100vh + 918 * var(--u));
-    height: calc(var(--s) + var(--h) + var(--m) + 50vh); }
+  /* newsletter and footer are the same height (918, as in Figma); the footer covers the newsletter completely */
+  .news-stage { --h: max(918 * var(--u), 520px); --s: max(1007 * var(--u), 620px); height: calc(var(--s) + 2 * var(--h) + 50vh); }
   .news-hold { position: sticky; top: calc(100vh - var(--s) - var(--h)); }
-  main:has(.news-stage) + .footer { margin-top: calc(-1 * max(0px, max(892 * var(--u), 520px) - 100vh + 918 * var(--u))); position: relative; z-index: 1; }
+  main:has(.news-stage) + .footer { margin-top: calc(-1 * max(918 * var(--u), 520px)); position: relative; z-index: 1; }
 }
-.news { --h: max(892 * var(--u), 520px); position: relative; display: grid; place-items: center; height: var(--h); overflow: hidden; color: #3b3b3b; }
+.news { --h: max(918 * var(--u), 520px); position: relative; display: grid; place-items: center; height: var(--h); overflow: hidden; color: #3b3b3b; }
 .news-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .news-card { position: relative; width: min(655px, calc(100% - 40px)); padding: 80px 20px; background: #fffcf1; text-align: center; }
 .news-title { font-size: 50px; }
@@ -227,7 +226,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .news-card.is-sent .news-btn { background: var(--red); color: var(--pink); }
 @media (max-width: 760px) { .news-card { padding: 56px 20px; } .news-title { font-size: 40px; } }
 
-.footer { position: relative; min-height: calc(918 * var(--u)); background: var(--red); color: var(--pink); overflow: hidden; }
+.footer { position: relative; height: max(918 * var(--u), 520px); background: var(--red); color: var(--pink); overflow: hidden; }
 .footer-top { display: grid; grid-template-columns: minmax(0, 1fr); height: calc(342 * var(--u)); min-height: 290px; margin: 0; position: relative; letter-spacing: -.02em; text-transform: uppercase; }
 .footer-top::after { content: ""; position: absolute; left: 35px; right: 35px; bottom: 0; border-bottom: 1px solid var(--pink); }
 .footer-cols { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 45px 35px 0 20px; } /* newsletter moved to its own section above */
@@ -362,3 +361,5 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 @media (prefers-reduced-motion: reduce) { .js .news-card { opacity: 1; transform: none; transition: none; } }
 
 @media (max-width: 760px) { .hero-text .lb { display: none; } .hero-text .lb + .sr-only + .o { margin-left: .3em; } } /* on phones the text wraps freely */
+
+@media (max-width: 1100px) { .footer { height: auto; min-height: max(918 * var(--u), 520px); } }
