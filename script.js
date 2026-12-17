@@ -199,5 +199,5 @@ addEventListener('scroll', () => {
 // Newsletter card fades in when the section comes into view
 {
   const news = document.querySelector('.news');
-  new IntersectionObserver((es, io) => { if (es[0].isIntersecting) { news.classList.add('is-in'); io.disconnect(); } }, { rootMargin: '0px 0px -50% 0px' }).observe(news); // starts once the section's top passes the middle of the screen
+  new IntersectionObserver((es, io) => { if (es[0].isIntersecting) { news.classList.add('is-in'); io.disconnect(); } }, { threshold: .1 }).observe(news); // starts as soon as the first 10% of the section is on screen
 }
