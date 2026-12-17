@@ -119,6 +119,7 @@ function setMega(open) {
   clearTimeout(closeTimer);
   if (!open && catLinks) showSubs(null);
   mega.classList.toggle('is-open', open);
+  if (open) document.querySelector('.site-head')?.classList.remove('is-hidden');
   for (const b of [products, menuProducts]) b.setAttribute('aria-expanded', open);
 }
 function placeMega() {
@@ -180,3 +181,15 @@ subsBox.addEventListener('pointerenter', () => clearTimeout(subTimer));
 subsBox.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hideSubs(); });
 const subsHome = mega.querySelector('.mega-cats');
 small.addEventListener('change', () => { subsHome.append(subsBox); showSubs(null); });
+
+// Header: hides on scroll down, returns after a small scroll up (or near the top, or while the mega menu is open).
+const head = document.querySelector('.site-head');
+let lastY = scrollY, upBy = 0;
+addEventListener('scroll', () => {
+  const y = scrollY, d = y - lastY; lastY = y;
+  upBy = d < 0 ? upBy - d : 0;
+  if (mega.classList.contains('is-open') || document.querySelector('.menu[open]')) return;
+  if (y < 80 || upBy > 12) head.classList.remove('is-hidden');
+  else if (d > 0) head.classList.add('is-hidden');
+  head.classList.toggle('is-solid', y > innerHeight - 80);
+}, { passive: true });
