@@ -184,23 +184,8 @@ small.addEventListener('change', () => { subsHome.append(subsBox); showSubs(null
 
 // Header: hides on scroll down, returns after a small scroll up (or near the top, or while the mega menu is open).
 const head = document.querySelector('.site-head');
-// Text colour follows what is under the header: light sections get the dark ink, dark ones the cream.
-// Over the hero it stays as designed (white). Collections follows its own text colour (it changes on hover).
-const LIGHT = '.about, .categories, .pair, .sustain, .news';
-function tone() {
-  const y = 34, x = innerWidth / 2;
-  const el = document.elementsFromPoint(x, y).find(e => !head.contains(e));
-  const sec = el?.closest('.hero, .pair, main > section, .sustain, .news, .footer');
-  let mode = '';
-  if (sec && !sec.matches('.hero')) {
-    if (sec.matches('.collections')) mode = getComputedStyle(sec).color === 'rgb(255, 255, 255)' ? 'on-dark' : 'on-light';
-    else mode = sec.matches(LIGHT) ? 'on-light' : 'on-dark';
-  }
-  head.classList.toggle('on-light', mode === 'on-light');
-  head.classList.toggle('on-dark', mode === 'on-dark');
-}
+const tone = () => head.classList.toggle('is-solid', scrollY > document.querySelector('.hero').offsetHeight - 10);
 tone();
-document.querySelector('.collections').addEventListener('transitionend', tone);
 let lastY = scrollY, upBy = 0;
 addEventListener('scroll', () => {
   const y = scrollY, d = y - lastY; lastY = y;
