@@ -152,7 +152,6 @@ mega.addEventListener('focusout', e => {
   if (!small.matches && e.relatedTarget && !e.relatedTarget.closest('.mega, .products')) setMega(false);
 });
 
-document.querySelector('.newsletter form').addEventListener('submit', e => e.preventDefault());
 
 // Mega menu: sub-categories appear only while a category is hovered (as in direction 1).
 // On phones, inside the menu, a tap on a category shows its list instead.
