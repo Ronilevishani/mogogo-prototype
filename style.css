@@ -53,8 +53,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* 1 · Hero */
 .hero { position: relative; height: 100vh; height: 100svh; min-height: 360px; container-type: size; overflow: hidden; color: #fff; isolation: isolate; background: #555; }
 /* The 16:9 design crop, scaled to cover any screen: the photo keeps its proportions */
-.hero-bg { position: absolute; z-index: -2; width: max(106cqw, 188.44cqh); max-width: none; height: auto; aspect-ratio: 2035 / 2028; left: 49.8%; top: 49.5%; transform: translate(-50%, -50%) rotate(.35deg); object-fit: cover; }
-.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgb(0 0 0 / .47); }
+/* Still of the Figma hero (the video frame with its 50% black already applied), covering any screen */
+.hero-bg { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .hero::after { content: ""; position: absolute; left: var(--col); right: 33%; top: 84px; bottom: 22px; border: solid var(--cream); border-width: 0 .5px; pointer-events: none; z-index: -1; }
 .nav { display: flex; justify-content: space-between; padding: 20px 0; margin: 0 20px; border-bottom: .5px solid var(--cream); letter-spacing: .02em; text-transform: uppercase; }
 .nav div, .nav a, .products { display: flex; align-items: center; }
@@ -67,14 +67,13 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .hero-text { position: absolute; left: 50%; bottom: max(16px, calc(30 * var(--u))); width: clamp(330px, 30.42vw, 584px); transform: translateX(-50%); color: var(--cream); line-height: 1.4; letter-spacing: .02em; text-align: center; text-transform: uppercase; }
 
 /* 2 · Image pair: hovering swaps the split (633 | 1287 -> 1287 | 633). Photos keep their size and place,
-   the cells only show more or less of them, as in the two Figma states. */
+   the trolley is held at its right edge and the bench is pushed to the right with its cell. */
 .pair { position: relative; display: grid; grid-template-columns: 633fr 1287fr; height: calc(677 * var(--u)); background: #08070b;
   transition: grid-template-columns .9s cubic-bezier(.65, 0, .2, 1); }
 .pair > div { position: relative; overflow: hidden; }
-.pair > div + div { position: static; clip-path: inset(0); } /* clips the photo, which is placed against the section */
 .pair img { position: absolute; top: 0; height: 100%; width: auto; max-width: none; }
 .pair > div:first-child img { right: 0; }                     /* the trolley is held at the cell's right edge */
-.pair > div + div img { left: calc(633 * var(--u)); }        /* the bench stays put while the cell opens */
+.pair > div + div img { left: 0; }                          /* the bench is pushed along with its cell */
 @media (hover: hover) and (min-width: 761px) { .pair:hover { grid-template-columns: 1287fr 633fr; } }
 
 /* 3 · About rises over section 2 */
@@ -258,8 +257,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
   .pair { grid-template-columns: 1fr; height: auto; }
   .pair > div { aspect-ratio: 633 / 677; }
-  .pair > div + div { position: relative; aspect-ratio: 1287 / 677; }
-  .pair > div + div img { left: 0; }
+  .pair > div + div { aspect-ratio: 1287 / 677; }
 
   .about { height: auto; min-height: 0; padding: 32px 20px 40px; }
   .about::before { display: none; }
