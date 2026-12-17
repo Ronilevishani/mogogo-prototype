@@ -195,3 +195,9 @@ addEventListener('scroll', () => {
   else if (d > 0) head.classList.add('is-hidden');
   tone();
 }, { passive: true });
+
+// Newsletter card fades in when the section comes into view
+{
+  const news = document.querySelector('.news');
+  new IntersectionObserver((es, io) => { if (es[0].isIntersecting) { news.classList.add('is-in'); io.disconnect(); } }, { threshold: .4 }).observe(news);
+}

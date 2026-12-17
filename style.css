@@ -352,3 +352,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 /* footer logo and social icons: the pink at 80%, as in the design */
 .footer-logo img, .footer .social img { opacity: .8; }
+
+/* Newsletter card: a very soft fade in, with a short delay, once the section is on screen */
+.js .news-card { opacity: 0; transform: translateY(12px); transition: opacity 1.2s ease .3s, transform 1.4s cubic-bezier(.2, .6, .2, 1) .3s; }
+.js .news.is-in .news-card { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .js .news-card { opacity: 1; transform: none; transition: none; } }
