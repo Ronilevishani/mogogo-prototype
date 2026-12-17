@@ -155,8 +155,11 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .mega-pics figcaption { margin-top: calc(15 * var(--k)); font-size: calc(14 * var(--k)); letter-spacing: .02em; text-transform: uppercase; }
 @media (min-width: 961px) {
   .mega {
-    position: absolute; z-index: 10; top: 67px; left: 0; width: calc(633 * var(--u) + 6px); height: calc(100svh - 67px); min-height: 560px;
-    padding: calc(38 * var(--k)) calc(22 * var(--k)); background: #9abcdf; overflow-y: auto;
+    position: absolute; z-index: 10; top: 67px; left: 0; width: calc(633 * var(--u) + 6px); height: calc(100svh - 67px);
+    /* everything inside scales with the screen height (Figma panel: 1014 tall under the 66 header), or the width if narrower */
+    --k: min(var(--u), calc((100svh - 67px) / 1014));
+    display: flex; flex-direction: column;
+    padding: calc(38 * var(--k)) calc(22 * var(--k)); background: #9abcdf; overflow: hidden;
     visibility: hidden; transform: translateX(-101%);
     transition: transform .45s cubic-bezier(.4, 0, .1, 1), visibility 0s .45s;
   }
@@ -168,7 +171,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .mega-subs { padding-top: 0; }
   .mega-colls { padding-top: calc(22 * var(--k)); }
   .mega-colls .mega-title { margin-bottom: calc(20 * var(--k)); }
-  .mega-pics { margin-top: calc(70 * var(--k)); }
+  .mega-pics { margin-top: auto; padding-bottom: calc(20 * var(--k)); }
 }
 
 /* Menu (opened from the burger) */
