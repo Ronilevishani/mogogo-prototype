@@ -58,9 +58,15 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .hero::after { content: ""; position: absolute; left: var(--col); right: 33%; top: 84px; bottom: 22px; border: solid var(--cream); border-width: 0 .5px; pointer-events: none; z-index: -1; }
 /* Header: fixed on top of the page. Hidden while scrolling down, shown again after a small scroll up.
    Over the hero it is transparent; anywhere else it gets the hero's dark grey so the white text reads. */
-.site-head { position: fixed; z-index: 50; top: 0; left: 0; right: 0; color: #fff; transition: transform .4s cubic-bezier(.4, 0, .1, 1), background-color .3s; }
+.site-head { position: fixed; z-index: 50; top: 0; left: 0; right: 0; color: #fff; }
 .site-head.is-hidden { transform: translateY(-100%); }
-.site-head.is-solid { background: #3b3b38; }
+/* No background: the text follows what is under it. Light = the design's cream, dark = its #3c3c38 ink. */
+.site-head { --head-fg: #fff; color: var(--head-fg); transition: transform .4s cubic-bezier(.4, 0, .1, 1), color .3s; }
+.site-head.on-light { --head-fg: #3c3c38; }
+.site-head.on-dark { --head-fg: var(--cream); }
+.site-head .nav { border-bottom-color: currentColor; }
+.site-head .nav img { transition: filter .3s; }
+.site-head.on-light .nav img { filter: brightness(0) saturate(0) opacity(.8); }
 .nav { display: flex; justify-content: space-between; padding: 20px 0; margin: 0 20px; border-bottom: .5px solid var(--cream); letter-spacing: .02em; text-transform: uppercase; }
 .nav div, .nav a, .products { display: flex; align-items: center; }
 .nav div { gap: 30px; }
