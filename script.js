@@ -43,18 +43,26 @@ marquee.addEventListener('pointermove', e => {
 });
 marquee.addEventListener('pointerleave', () => { pointer = null; });
 
-// Section 5: the background takes the hovered image's colour and returns to green on leave.
-const phone = matchMedia('(hover: none) and (max-width: 760px)');
 const collections = document.querySelector('.collections');
+// Section 5: the background takes the hovered image's colour and returns to green on leave.
+// Colours are the collections' catalogue colours; the text turns white or near-black, whichever reads better (WCAG contrast).
+const lum = h => [1, 3, 5].map(j => { const v = parseInt(h.substr(j, 2), 16) / 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; })
+  .reduce((a, v, j) => a + v * [.2126, .7152, .0722][j], 0);
+const contrast = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+function paint(bg) {
+  collections.style.backgroundColor = bg;
+  collections.style.setProperty('--fg', bg && contrast(bg, '#ffffff') < contrast(bg, '#1e1e1c') ? '#1e1e1c' : '#fff');
+}
+const phone = matchMedia('(hover: none) and (max-width: 760px)');
 for (const card of collections.querySelectorAll('.card-img')) {
-  card.addEventListener('mouseenter', () => { if (!phone.matches) collections.style.backgroundColor = card.dataset.bg; });
-  card.addEventListener('mouseleave', () => { if (!phone.matches) collections.style.backgroundColor = ''; });
+  card.addEventListener('mouseenter', () => { if (!phone.matches) paint(card.dataset.bg); });
+  card.addEventListener('mouseleave', () => { if (!phone.matches) paint(''); });
 }
 // Phones have no hover: there, the image crossing the middle of the screen sets the colour while scrolling.
 const inMiddle = new Set();
 const middleWatcher = new IntersectionObserver(entries => {
   for (const e of entries) e.isIntersecting ? inMiddle.add(e.target) : inMiddle.delete(e.target);
-  if (phone.matches) collections.style.backgroundColor = [...inMiddle][0]?.dataset.bg ?? '';
+  if (phone.matches) paint([...inMiddle][0]?.dataset.bg ?? '');
 }, { rootMargin: '-50% 0px -50% 0px' });
 for (const card of collections.querySelectorAll('.card-img')) middleWatcher.observe(card);
 
@@ -109,6 +117,7 @@ let closeTimer;
 
 function setMega(open) {
   clearTimeout(closeTimer);
+  if (!open && catLinks) showSubs(null);
   mega.classList.toggle('is-open', open);
   for (const b of [products, menuProducts]) b.setAttribute('aria-expanded', open);
 }
@@ -144,3 +153,31 @@ mega.addEventListener('focusout', e => {
 });
 
 document.querySelector('.newsletter form').addEventListener('submit', e => e.preventDefault());
+
+// Mega menu: sub-categories appear only while a category is hovered (as in direction 1).
+// On phones, inside the menu, a tap on a category shows its list instead.
+var catLinks = [...mega.querySelectorAll('.mega-catlist a')];
+var subLists = [...mega.querySelectorAll('.mega-subs .mega-list')];
+const subsBox = mega.querySelector('.mega-subs');
+var subTimer;
+function showSubs(link) {
+  clearTimeout(subTimer);
+  for (const a of catLinks) a.classList.toggle('is-on', a === link);
+  for (const u of subLists) u.classList.toggle('is-on', !!link && u.dataset.cat === link.dataset.cat);
+}
+const hideSubs = () => { subTimer = setTimeout(showSubs, 150, null); };
+for (const a of catLinks) {
+  a.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') showSubs(a); });
+  a.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hideSubs(); });
+  a.addEventListener('focus', () => showSubs(a));
+  a.addEventListener('click', e => {
+    if (!small.matches) return;
+    e.preventDefault(); e.stopPropagation();
+    showSubs(a.classList.contains('is-on') ? null : a);
+    if (a.classList.contains('is-on')) a.closest('li').after(subsBox); // the list opens right under the tapped category
+  });
+}
+subsBox.addEventListener('pointerenter', () => clearTimeout(subTimer));
+subsBox.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hideSubs(); });
+const subsHome = mega.querySelector('.mega-cats');
+small.addEventListener('change', () => { subsHome.append(subsBox); showSubs(null); });
