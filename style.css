@@ -3,10 +3,10 @@
 @font-face { font-family: Everett; font-weight: 300; src: local("TWK Everett Light"), local("TWKEverett-Light"); }
 
 :root {
-  --cream: #edefe1;
+  --cream: #fffcf1;  /* the design's light (backgrounds, hero lines) */
   --red: #731412;
   --rose: #b95150;
-  --pink: #ff8f8f;
+  --pink: #f3807d;   /* footer text */
   --green: #39634d;
   --u: calc(100vw / 1920);      /* 1 design px, for layout distances */
   --col: 33%;                   /* vertical divider after the first third */
@@ -62,7 +62,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .site-head.is-hidden { transform: translateY(-100%); }
 /* From section 2 on, when it comes back on a scroll up: cream bar with dark text, no line (Figma "header" 2582:9641) */
 .site-head { transition: transform .4s cubic-bezier(.4, 0, .1, 1), background-color .3s, color .3s; }
-.site-head.is-solid { background: #fffcf1; color: #3b3b3b; }
+.site-head.is-solid { background: var(--cream); color: #3b3b3b; }
 .site-head.is-solid .nav { border-bottom-color: transparent; }
 .site-head .nav img { transition: filter .3s; }
 .site-head.is-solid .nav img { filter: brightness(0) opacity(.77); }
@@ -226,7 +226,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 .footer { position: relative; min-height: 100svh; background: var(--red); color: var(--pink); overflow: hidden; }
 .footer-top { display: grid; grid-template-columns: minmax(0, 1fr); height: calc(342 * var(--u)); min-height: 290px; margin: 0; position: relative; letter-spacing: -.02em; text-transform: uppercase; }
-.footer-top::after { content: ""; position: absolute; left: 35px; right: 35px; bottom: 0; border-bottom: 1px solid var(--rose); }
+.footer-top::after { content: ""; position: absolute; left: 35px; right: 35px; bottom: 0; border-bottom: 1px solid var(--pink); }
 .footer-cols { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 45px 35px 0 20px; } /* newsletter moved to its own section above */
 .footer li + li { margin-top: 12px; }
 .contact { line-height: 29px; margin-top: -4px; }
@@ -243,7 +243,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .newsletter form:focus-within { border-bottom-width: 1px; border-color: #fff; }
 .newsletter button { display: flex; align-items: center; gap: 4px; }
 .footer-logo { position: relative; width: calc(1851 * var(--u)); aspect-ratio: 1851 / 350.69; margin: calc(141.66 * var(--u)) auto 0; }
-.footer small { display: block; padding: 20px 20px 38px; font: 400 15px/1.3 var(--text); }
+.footer small { display: block; padding: 20px 20px 38px; font: 400 15px/1.3 var(--text); color: #e07573; }
 
 /* Laptops */
 @media (max-width: 1500px) {
@@ -265,7 +265,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .menu { overflow-y: auto; }
   .menu .mega { --k: 1px; padding: 12px 0 24px; color: inherit; }
   .menu .mega.is-open { display: block; animation: menu-in .3s ease; }
-  .menu .mega-cats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 20px; padding-bottom: 24px; border-bottom: 1px solid var(--rose); }
+  .menu .mega-cats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 20px; padding-bottom: 24px; border-bottom: 1px solid var(--pink); }
   .menu .mega-cats .mega-title { grid-column: 1 / -1; }
   .menu .mega-colls { padding: 20px 0 8px; }
   .menu .mega-colls .mega-list { columns: 2; column-gap: 20px; }
@@ -349,3 +349,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .marquee { overflow-x: auto; }
   .marquee-track, .menu[open] { animation: none; }
 }
+
+/* footer logo and social icons: the pink at 80%, as in the design */
+.footer-logo img, .footer .social img { opacity: .8; }
