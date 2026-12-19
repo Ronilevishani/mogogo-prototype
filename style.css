@@ -154,7 +154,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .products::after { content: ""; position: absolute; inset: -23px -15px; } /* reaches the panel, so the mouse never leaves */
 .mega { --k: max(var(--u), .72px); color: #3c3c38; }
 .mega-title { font: 300 calc(30 * var(--k))/1.2 var(--sans); letter-spacing: -.05em; }
-.mega-list { font: 500 calc(18 * var(--k))/1.5556 var(--text); letter-spacing: -.01em; }
+.mega-list { font: 400 calc(18 * var(--k))/1.5556 var(--text); letter-spacing: -.01em; }
 .mega-list a { display: inline-block; }
 .mega-list a:hover .o, .mega-catlist a.is-on .o { /* underline, as in direction 1 */
   display: inline-block; vertical-align: top; background: linear-gradient(currentColor, currentColor) 0 1.3em / 100% 1px no-repeat; }
