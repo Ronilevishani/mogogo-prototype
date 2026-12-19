@@ -165,7 +165,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .mega-pics figcaption { margin-top: calc(15 * var(--k)); font-size: calc(14 * var(--k)); letter-spacing: .02em; text-transform: uppercase; }
 @media (min-width: 961px) {
   .mega {
-    position: absolute; z-index: 10; top: 67px; left: 0; width: calc(633 * var(--u) + 6px); height: calc(100svh - 67px);
+    position: absolute; z-index: 10; top: 66px; left: 0; width: calc(633 * var(--u) + 6px); height: calc(100svh - 66px); /* starts 1px up, over the header line */
     /* everything inside scales with the screen height (Figma panel: 1014 tall under the 66 header), or the width if narrower */
     --k: max(.667px, min(var(--u), calc((100svh - 67px) / 1014))); /* text never under 12px */
     display: flex; flex-direction: column;
