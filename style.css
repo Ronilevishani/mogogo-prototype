@@ -161,30 +161,34 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .mega-subs .mega-list { display: none; }
 .mega-subs .mega-list.is-on { display: block; animation: sub-in .25s ease; }
 @keyframes sub-in { from { opacity: 0; transform: translateX(-6px); } }
-.mega-pics { display: flex; gap: calc(19 * var(--k)); }
-.mega-pics figure { flex: 1; }
-.mega-pics img { width: 100%; aspect-ratio: 285 / 271; object-fit: cover; }
+.mega-pics img { width: 100%; aspect-ratio: 589 / 271; object-fit: cover; object-position: 50% 60%; } /* one wide picture */
 .mega-pics figcaption { margin-top: calc(15 * var(--k)); font-size: calc(14 * var(--k)); letter-spacing: .02em; text-transform: uppercase; }
 @media (min-width: 961px) {
   .mega {
     position: absolute; z-index: 10; top: 67px; left: 0; width: calc(633 * var(--u) + 6px); height: calc(100svh - 67px);
     /* everything inside scales with the screen height (Figma panel: 1014 tall under the 66 header), or the width if narrower */
-    --k: min(var(--u), calc((100svh - 67px) / 1014));
+    --k: max(.667px, min(var(--u), calc((100svh - 67px) / 1014))); /* text never under 12px */
     display: flex; flex-direction: column;
-    padding: calc(38 * var(--k)) calc(22 * var(--k)); background: #9abcdf; overflow: hidden;
+    padding: calc(38 * var(--k)) calc(22 * var(--k)); background: #9abcdf; overflow: hidden auto;
     visibility: hidden; transform: translateX(-101%);
     transition: transform .45s cubic-bezier(.4, 0, .1, 1), visibility 0s .45s;
   }
   .mega.is-open { visibility: visible; transform: none; transition-delay: 0s; }
-  .mega-cats { position: relative; display: grid; grid-template-columns: calc(315 * var(--k)) 1fr; padding-bottom: calc(36 * var(--k)); }
+  .mega-cats { position: relative; display: grid; grid-template-columns: 53.5% 1fr; padding-bottom: calc(36 * var(--k)); }
   .mega-cats .mega-title { grid-column: 1 / -1; margin-bottom: calc(20 * var(--k)); }
-  .mega-cats::before { content: ""; position: absolute; left: calc(259 * var(--k)); top: calc(-24 * var(--k)); height: calc(295 * var(--k)); border-left: .5px solid #3b3b3b; }
-  .mega-cats::after { content: ""; position: absolute; left: calc(-3 * var(--k)); width: calc(595 * var(--k)); bottom: 0; border-bottom: .5px solid #3b3b3b; }
+  .mega-cats::before { content: ""; position: absolute; left: 44%; top: calc(-24 * var(--k)); height: calc(295 * var(--k)); border-left: .5px solid #3b3b3b; }
+  .mega-cats::after { content: ""; position: absolute; left: calc(-3 * var(--k)); right: calc(-3 * var(--k)); bottom: 0; border-bottom: .5px solid #3b3b3b; }
   .mega-subs { padding-top: 0; }
   .mega-colls { padding-top: calc(22 * var(--k)); }
   .mega-colls .mega-title { margin-bottom: calc(20 * var(--k)); }
-  .mega-pics { margin-top: auto; padding-bottom: calc(20 * var(--k)); }
+  .mega-cats, .mega-colls { flex: none; }
+  /* the picture takes exactly the height that is left under the lists, so it can never cover them */
+  .mega-pics { flex: 1 1 0; min-height: calc(110 * var(--k)); margin-top: calc(34 * var(--k)); padding-bottom: calc(20 * var(--k)); }
+  .mega-pics figure { display: flex; flex-direction: column; height: 100%; }
+  .mega-pics img { flex: 1 1 0; min-height: 0; aspect-ratio: auto; }
 }
+
+@media (min-width: 961px) and (max-height: 640px) { .mega-pics { display: none; } } /* very short windows: no room for a picture */
 
 /* Menu (opened from the burger) */
 .burger, .menu-close { display: none; position: relative; width: 44px; height: 44px; margin: -9px -10px -9px 0; }
