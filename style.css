@@ -99,7 +99,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .about { position: relative; height: calc(743 * var(--u)); min-height: 520px; padding: 27px 20px; }
 .about::before { content: ""; position: absolute; left: var(--col); top: 16px; bottom: 19px; border-left: .5px solid #000; }
 .about::after { content: ""; position: absolute; left: 20px; right: 20px; bottom: 1px; border-bottom: .5px solid #000; }
-.about-body { margin-left: calc(var(--col) + 14px); max-width: calc(1144 * var(--u)); }
+.about-body { margin-top: calc(-1.3 * var(--ui)); /* starts level with the title, as in Figma */ margin-left: calc(var(--col) + 14px); max-width: calc(1144 * var(--u)); }
 .about-body .display { color: #101518; margin-bottom: 40px; }
 .sketch { position: absolute; right: calc(41 * var(--u)); bottom: calc(43 * var(--u)); width: calc(276 * var(--u)); min-width: 180px; height: auto; transform: scaleX(-1); }
 
