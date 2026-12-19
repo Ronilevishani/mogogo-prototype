@@ -9,6 +9,7 @@
   --pink: #f3807d;   /* footer text */
   --green: #39634d;
   --u: calc(100vw / 1920);      /* 1 design px, for layout distances */
+  --ui: clamp(12px, calc((34vw - 20px) / 39.2), 16px); /* header menu + hero paragraph: always the same size */
   --col: 33%;                   /* vertical divider after the first third */
   --sans: Everett, "Inter Tight", "Helvetica Neue", Arial, sans-serif;
   --text: "Avenir Next", Avenir, "Nunito Sans", sans-serif;
@@ -67,15 +68,15 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .site-head.is-solid .nav { border-bottom-color: transparent; }
 .site-head .nav img { transition: filter .3s; }
 .site-head.is-solid .nav img { filter: brightness(0) opacity(.77); }
-.nav { display: flex; justify-content: space-between; padding: 20px 0; margin: 0 20px; border-bottom: .5px solid var(--cream); letter-spacing: .02em; text-transform: uppercase; }
+.nav { display: flex; justify-content: space-between; padding: 20px 0; margin: 0 20px; border-bottom: .5px solid var(--cream); font-size: var(--ui); letter-spacing: .02em; text-transform: uppercase; }
 .nav div, .nav a, .products { display: flex; align-items: center; }
-.nav div { gap: 30px; }
+.nav div { gap: 1.875em; }
 .nav a { gap: 2px; }
 .hero-logo { position: absolute; left: 50%; top: 50%; width: calc(460 * var(--u)); min-width: 240px; aspect-ratio: 460 / 86; transform: translate(-50%, -50%); }
 .hero-logo img, .footer-logo img { position: absolute; }
 .hero-logo img:first-child, .footer-logo img:first-child { left: 0; top: 0; width: 15.89%; height: 75.84%; }
 .hero-logo img:last-child, .footer-logo img:last-child { right: 0; top: 0; width: 78.05%; height: 100%; }
-.hero-text { position: absolute; left: 50%; bottom: max(16px, calc(30 * var(--u))); width: max-content; transform: translateX(-50%); white-space: nowrap; /* line breaks fixed as in Figma */ color: var(--cream); line-height: 1.4; letter-spacing: .02em; text-align: center; text-transform: uppercase; }
+.hero-text { font-size: var(--ui); position: absolute; left: 50%; bottom: max(16px, calc(30 * var(--u))); width: max-content; transform: translateX(-50%); white-space: nowrap; /* line breaks fixed as in Figma */ color: var(--cream); line-height: 1.4; letter-spacing: .02em; text-align: center; text-transform: uppercase; }
 
 /* 2 · Image pair: hovering swaps the split (633 | 1287 -> 1287 | 633). Photos keep their size and place,
    the trolley is held at its right edge and the bench is pushed to the right with its cell. */
@@ -254,8 +255,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 /* Tablets */
 @media (max-width: 1100px) {
-  .hero-text { width: max-content; }
-  .hero::after { bottom: 128px; } /* the dividers stop above the text */
   .footer-top { grid-template-columns: minmax(0, 1fr); height: auto; padding-bottom: 40px; }
   .footer-top::before { display: none; }
   .footer-cols { flex-wrap: wrap; gap: 32px; }
@@ -342,7 +341,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* Phone held sideways */
 @media (max-height: 500px) and (max-width: 1100px) {
   .hero { min-height: 330px; }
-  .hero-text { font-size: 14px; }
   .menu-main { columns: 2; margin: 0; padding: 8px 0; }
   .menu-main > li > a, .menu-products > button { font-size: 36px; }
   .menu-sub { margin-top: auto; }
@@ -360,6 +358,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .js .news.is-in .news-card { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .js .news-card { opacity: 1; transform: none; transition: none; } }
 
-@media (max-width: 760px) { .hero-text .lb { display: none; } .hero-text .lb + .sr-only + .o { margin-left: .3em; } } /* on phones the text wraps freely */
+/* smaller screens: the text stays 12px or more, so it wraps freely instead of crossing the dividers */
+@media (max-width: 1420px) { .hero-text .lb { display: none; } .hero-text .lb + .sr-only + .o { margin-left: .3em; } }
+@media (min-width: 761px) and (max-width: 1420px) { .hero-text { white-space: normal; width: calc(34vw - 28px); } }
 
 @media (max-width: 1100px) { .footer { height: auto; min-height: max(918 * var(--u), 520px); } }
