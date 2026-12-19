@@ -51,7 +51,7 @@ const lum = h => [1, 3, 5].map(j => { const v = parseInt(h.substr(j, 2), 16) / 2
 const contrast = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
 function paint(bg) {
   collections.style.backgroundColor = bg;
-  collections.style.setProperty('--fg', bg && contrast(bg, '#ffffff') < contrast(bg, '#1e1e1c') ? '#1e1e1c' : '#fff');
+  collections.style.setProperty('--fg', !bg || contrast(bg, '#ffffff') < contrast(bg, '#1e1e1c') ? '#1e1e1c' : '#fff');
 }
 const phone = matchMedia('(hover: none) and (max-width: 760px)');
 for (const card of collections.querySelectorAll('.card-img')) {
