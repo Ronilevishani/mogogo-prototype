@@ -107,7 +107,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .section-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; }
 .categories { padding: 36px 0 calc(328 * var(--u)); overflow: hidden; }
 .categories .section-head { padding: 0 20px; }
-.categories .body { width: min(384px, 100%); margin-top: 15px; }
+.categories .body { font-size: min(18px, calc((100vw - 40px) / 20)); width: 19.84em; margin-top: 15px; } /* 357px at 18px: breaks into the same three lines as in Figma, on every screen */
 .marquee { margin-top: calc(138 * var(--u)); overflow: hidden; }
 .marquee-track { display: flex; width: max-content; padding-left: 19px; animation: loop var(--loop-time, 48s) linear infinite; }
 .marquee-set { display: flex; align-items: flex-start; flex: none; gap: 20px; padding-right: 20px; }
@@ -307,7 +307,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .categories { padding: 32px 0 64px; }
   .categories .section-head { display: grid; grid-template-columns: 1fr auto; gap: 20px 16px; }
   .categories .section-head > div { display: contents; }
-  .categories .body { grid-column: 1 / -1; order: 3; margin: 0; max-width: 384px; }
+  .categories .body { grid-column: 1 / -1; order: 3; margin: 0; }
   .marquee { margin-top: 40px; }
   .marquee-set { gap: 14px; padding-right: 14px; }
   .marquee-set li { width: calc(var(--w) * .78px); }
