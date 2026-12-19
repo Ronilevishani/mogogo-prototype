@@ -169,7 +169,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
     /* everything inside scales with the screen height (Figma panel: 1014 tall under the 66 header), or the width if narrower */
     --k: max(.667px, min(var(--u), calc((100svh - 67px) / 1014))); /* text never under 12px */
     display: flex; flex-direction: column;
-    padding: calc(38 * var(--k)) calc(22 * var(--k)); background: #9abcdf; overflow: hidden auto;
+    padding: calc(38 * var(--k)) calc(22 * var(--k)) calc(14 * var(--k)); background: #9abcdf; overflow: hidden auto;
     visibility: hidden; transform: translateX(-101%);
     transition: transform .45s cubic-bezier(.4, 0, .1, 1), visibility 0s .45s;
   }
@@ -183,9 +183,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .mega-colls .mega-title { margin-bottom: calc(20 * var(--k)); }
   .mega-cats, .mega-colls { flex: none; }
   /* the picture takes exactly the height that is left under the lists, so it can never cover them */
-  .mega-pics { flex: 1 1 0; min-height: calc(110 * var(--k)); margin-top: calc(34 * var(--k)); padding-bottom: calc(20 * var(--k)); }
-  .mega-pics figure { display: flex; flex-direction: column; height: 100%; }
-  .mega-pics img { flex: 1 1 0; min-height: 0; aspect-ratio: auto; }
+  .mega-pics { flex: 1 1 0; min-height: calc(110 * var(--k)); margin-top: calc(34 * var(--k)); }
+  .mega-pics figure { display: flex; flex-direction: column; justify-content: flex-end; height: 100%; } /* held at the bottom of the panel, as in Figma */
+  .mega-pics img { flex: 0 1 auto; min-height: 0; }
+  .mega-pics figcaption { flex: none; }
 }
 
 @media (min-width: 961px) and (max-height: 640px) { .mega-pics { display: none; } } /* very short windows: no room for a picture */
